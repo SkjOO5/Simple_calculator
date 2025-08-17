@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .calculator {
+            width: 250px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        #result {
+            margin: 15px 0;
+            padding: 10px;
+            font-size: 18px;
+            background-color: #eee;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2>Simple Calculator</h2>
+        <button onclick="doCalculation('add')">Add (+)</button>
+        <button onclick="doCalculation('subtract')">Subtract (-)</button><br>
+        <button onclick="doCalculation('multiply')">Multiply (×)</button>
+        <button onclick="doCalculation('divide')">Divide (÷)</button>
+        <div id="result">Result </div>
+    </div>
+
+    <script>
+        function doCalculation(operation) {
+            
+            let num1 = prompt("Enter first number:");
+            let num2 = prompt("Enter second number:");
+            
+           
+            num1 = parseFloat(num1);
+            num2 = parseFloat(num2);
+            
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                document.getElementById("result").innerHTML = "Please enter valid numbers!";
+                return;
+            }
+            
+            let result;
+            let symbol;
+            
+            
+            switch(operation) {
+                case 'add':
+                    result = num1 + num2;
+                    symbol = '+';
+                    break;
+                case 'subtract':
+                    result = num1 - num2;
+                    symbol = '-';
+                    break;
+                case 'multiply':
+                    result = num1 * num2;
+                    symbol = '×';
+                    break;
+                case 'divide':
+                    if (num2 === 0) {
+                        document.getElementById("result").innerHTML = "Cannot divide by zero!";
+                        return;
+                    }
+                    result = num1 / num2;
+                    symbol = '÷';
+                    break;
+                default:
+                    document.getElementById("result").innerHTML = "Invalid operation";
+                    return;
+            }
+            
+            
+            document.getElementById("result").innerHTML = 
+                `${num1} ${symbol} ${num2} = ${result}`;
+        }
+    </script>
+</body>
+</html>
